@@ -41,6 +41,8 @@
   .btn:hover{transform:translateY(-1px)}
   .btn-wa{background:var(--wa);color:#06260f}
   .btn-ghost{border:1px solid var(--line);color:var(--text)}
+  .btn-book{background:var(--red);color:#fff}
+  .float-book{background:var(--red);color:#fff}
   .btn svg{width:20px;height:20px}
 
   .hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;overflow:hidden}
@@ -136,11 +138,11 @@
       <h1 class="display">Black <span>Jack's</span><br>Barbería</h1>
       <p class="lead" data-es="Corte, barba y color con atención personalizada, en el centro de Mendoza y en Godoy Cruz. Reservá tu turno en un minuto por WhatsApp." data-en="Haircuts, beard and color with personal attention, in downtown Mendoza and Godoy Cruz. Book your appointment by WhatsApp in a minute."></p>
       <div class="cta-row">
-        <a class="btn btn-wa js-wa" data-branch="Ciudad" href="#" target="_blank" rel="noopener">
+        <a class="btn btn-book" href="/reservar/blackjacks" data-es="Reservar turno online" data-en="Book online"></a>
+        <a class="btn btn-ghost js-wa" data-branch="Ciudad" href="#" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.2.5.1.6 0l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2Z"/></svg>
-          <span data-es="Reservar turno por WhatsApp" data-en="Book on WhatsApp"></span>
+          <span data-es="Consultar por WhatsApp" data-en="Ask on WhatsApp"></span>
         </a>
-        <a class="btn btn-ghost" href="#sucursales" data-es="Ver sucursales y horarios" data-en="Locations & hours"></a>
       </div>
       <div class="badges">
         <span class="badge"><span class="star">★</span><b>4,9</b> <span data-es="en Google · 394 reseñas" data-en="on Google · 394 reviews"></span></span>
@@ -155,20 +157,20 @@
       <div class="head">
         <span class="eyebrow" data-es="Servicios" data-en="Services"></span>
         <h2 class="display" data-es="Lo que hacemos" data-en="What we do"></h2>
-        <p data-es="Contanos qué querés y te asesoramos. Los precios se confirman por WhatsApp al pedir el turno." data-en="Tell us what you want and we'll advise you. Prices are confirmed on WhatsApp when you book."></p>
+        <p data-es="Elegí servicio, día y horario y reservá online en segundos. Si tenés dudas, escribinos por WhatsApp." data-en="Pick a service, day and time and book online in seconds. Questions? Message us on WhatsApp."></p>
       </div>
       <div class="services">
         <article class="card">
           <div class="n">01</div>
           <h3 data-es="Corte de cabello" data-en="Haircut"></h3>
           <p data-es="Degradé, tijera o clásico. Te escuchamos y lo dejamos como lo pediste." data-en="Fade, scissor or classic. We listen and cut it the way you asked."></p>
-          <a class="ask js-wa" data-branch="Ciudad" data-service="un corte de cabello" data-service-en="a haircut" href="#" target="_blank" rel="noopener" data-es="Pedir turno →" data-en="Book →"></a>
+          <a class="ask" href="/reservar/blackjacks" data-es="Reservar online →" data-en="Book online →"></a>
         </article>
         <article class="card">
           <div class="n">02</div>
           <h3 data-es="Barba" data-en="Beard"></h3>
           <p data-es="Perfilado y arreglo de barba con terminación prolija." data-en="Beard shaping and trim with a clean finish."></p>
-          <a class="ask js-wa" data-branch="Ciudad" data-service="arreglo de barba" data-service-en="a beard trim" href="#" target="_blank" rel="noopener" data-es="Pedir turno →" data-en="Book →"></a>
+          <a class="ask" href="/reservar/blackjacks" data-es="Reservar online →" data-en="Book online →"></a>
         </article>
         <article class="card">
           <div class="n">03</div>
@@ -212,7 +214,8 @@
             <span data-es="Domingos" data-en="Sunday"></span><span data-es="Cerrado" data-en="Closed"></span>
           </div>
           <div class="actions">
-            <a class="btn btn-wa js-wa" data-branch="Ciudad" href="#" target="_blank" rel="noopener" data-es="Turno en Ciudad" data-en="Book downtown"></a>
+            <a class="btn btn-book" href="/reservar/blackjacks" data-es="Reservar online" data-en="Book online"></a>
+            <a class="btn btn-ghost js-wa" data-branch="Ciudad" href="#" target="_blank" rel="noopener">WhatsApp</a>
             <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Barber%C3%ADa%20BlackJacks%20Av.%20Bartolom%C3%A9%20Mitre%20682%20Mendoza" target="_blank" rel="noopener" data-es="Cómo llegar" data-en="Directions"></a>
           </div>
         </article>
@@ -241,8 +244,8 @@
         <h2 class="display" data-es="Tu turno en 3 pasos" data-en="Book in 3 steps"></h2>
       </div>
       <div class="steps">
-        <div class="step"><h3 data-es="Tocá «Reservar»" data-en="Tap «Book»"></h3><p data-es="Se abre WhatsApp con el mensaje ya escrito y la sucursal elegida." data-en="WhatsApp opens with the message already written and your location selected."></p></div>
-        <div class="step"><h3 data-es="Elegí día y hora" data-en="Pick a day and time"></h3><p data-es="Te respondemos con los horarios disponibles." data-en="We reply with the available times."></p></div>
+        <div class="step"><h3 data-es="Elegí el servicio" data-en="Pick a service"></h3><p data-es="Corte, barba o los dos, con precio y duración a la vista." data-en="Haircut, beard or both, with price and duration shown."></p></div>
+        <div class="step"><h3 data-es="Elegí día y hora" data-en="Pick a day and time"></h3><p data-es="Ves solo los horarios libres y confirmás tu turno al instante." data-en="See only free slots and confirm your appointment instantly."></p></div>
         <div class="step"><h3 data-es="Vení y relajate" data-en="Come and relax"></h3><p data-es="Buena música, buena onda y un corte a tu medida." data-en="Good music, good vibes and a cut made for you."></p></div>
       </div>
     </div>
@@ -263,7 +266,7 @@
   </div>
 </footer>
 
-<a class="float js-wa" data-branch="Ciudad" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
+<a class="float float-book" href="/reservar/blackjacks" aria-label="Reservar turno">
   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.2.5.1.6 0l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2Z"/></svg>
   <span data-es="Reservar turno" data-en="Book now"></span>
 </a>
