@@ -296,6 +296,9 @@
       el.textContent = lang === "en" ? el.dataset.en : el.dataset.es;
     });
     document.querySelectorAll(".js-wa").forEach(function(el){ el.href = waLink(el, lang); });
+    document.querySelectorAll('a[href^="/reservar/blackjacks"]').forEach(function(el){
+      el.href = "/reservar/blackjacks?lang=" + lang;
+    });
     document.querySelectorAll(".lang button").forEach(function(b){ b.classList.toggle("on", b.dataset.lang === lang); });
   }
 
