@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useSyncExternalStore } from "react";
+import { createContext, Suspense, useContext, useEffect, useSyncExternalStore } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { getDict, LANG_COOKIE, normalizeLang, type Dict, type Lang } from "@/lib/i18n";
 
@@ -21,6 +21,19 @@ export function LangProvider({
   lang: Lang;
   children: React.ReactNode;
 }) {
+  return (
+    <LangContext.Provider value={lang}>
+      {/* useSearchParams va en su propio Suspense para no frenar el render del resto */}
+      <Suspense fallback={null}>
+        <LangFromUrl lang={lang} />
+      </Suspense>
+      {children}
+    </LangContext.Provider>
+  );
+}
+
+/** Si la URL trae ?lang=en|es, lo guarda en la cookie y recarga en ese idioma. */
+function LangFromUrl({ lang }: { lang: Lang }) {
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -32,7 +45,7 @@ export function LangProvider({
     }
   }, [searchParams, lang, router]);
 
-  return <LangContext.Provider value={lang}>{children}</LangContext.Provider>;
+  return null;
 }
 
 export function useLang(): { lang: Lang; t: Dict } {
@@ -44,13 +57,12 @@ export function LangToggle({ className = "" }: { className?: string }) {
   const { lang } = useLang();
   const router = useRouter();
   const pathname = usePathname();
-  const searchParams = useSearchParams();
 
   function choose(next: Lang) {
     if (next === lang) return;
     writeCookie(next);
     // Saca ?lang de la URL para que no pise la elección
-    const params = new URLSearchParams(searchParams.toString());
+    const params = new URLSearchParams(window.location.search);
     params.delete("lang");
     const qs = params.toString();
     router.replace(qs ? `${pathname}?${qs}` : pathname);
