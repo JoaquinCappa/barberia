@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>ON Fitness | Maipú, Mendoza · Propuesta de sitio web</title>
+<meta name="description" content="Propuesta de sitio web para ON Fitness: CrossFit, Levantamiento y Open Box en tres sedes de Maipú." />
+<meta property="og:title" content="ON Fitness · Propuesta de sitio web" />
+<meta property="og:description" content="CrossFit, Levantamiento y Open Box en tres sedes de Maipú. Reservá tu clase online." />
+<meta property="og:image" content="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1200&h=630&auto=format&fit=crop" />
+<meta property="og:locale" content="es_AR" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{--bg:#0b0a0f;--panel:#15131c;--line:#2a2635;--text:#f4f2f8;--muted:#a59fb3;--purple:#ef4444;--purple2:#fca5a5;--gold:#f2c94c;--wa:#25D366}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .display{font-family:Anton,Impact,sans-serif;letter-spacing:.01em;line-height:.95;text-transform:uppercase}
+  .demo{background:var(--gold);color:#1d1604;font-size:13px;font-weight:600;text-align:center;padding:8px 16px}
+  header{position:sticky;top:0;z-index:20;background:rgba(11,10,15,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2em}
+  .chip{display:grid;place-items:center;width:36px;height:36px;border-radius:8px;background:var(--purple);font-size:18px}
+  .nav-links{display:flex;gap:26px;font-size:14px;color:var(--muted)}
+  .nav-links a:hover{color:var(--text)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 24px;border-radius:10px;font-weight:600;font-size:15px;transition:transform .15s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-main{background:var(--purple);color:#fff}
+  .btn-ghost{border:1px solid var(--line);color:var(--text)}
+  .btn svg{width:20px;height:20px}
+  .hero{position:relative;min-height:86vh;display:flex;align-items:flex-end;overflow:hidden}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.4) brightness(.42)}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,15,.15),rgba(11,10,15,.65) 55%,var(--bg))}
+  .hero .wrap{position:relative;z-index:1;padding:120px 20px 64px}
+  .eyebrow{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--purple2)}
+  .hero h1{font-size:clamp(56px,12vw,140px);margin:14px 0 18px}
+  .hero h1 span{color:var(--purple)}
+  .lead{max-width:560px;font-size:18px;color:#ddd8e8}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(21,19,28,.7);border-radius:999px;padding:8px 14px;font-size:13px;color:#ddd8e8}
+  .badge b{color:var(--text)}
+  section{padding:88px 0}
+  .head{margin-bottom:40px}
+  .head h2{font-size:clamp(40px,6vw,68px);margin-top:8px}
+  .head p{color:var(--muted);max-width:580px;margin-top:10px}
+  .classes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px}
+  .card .n{font-family:Anton;font-size:40px;color:var(--purple);line-height:1}
+  .card h3{font-size:20px;margin:12px 0 6px}
+  .card p{color:var(--muted);font-size:15px}
+  .free{background:linear-gradient(135deg,#2a0f12,#0b0a0f 70%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .free .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  .free h2{font-size:clamp(44px,7vw,84px)}
+  .free p{color:#ddd8e8;margin:14px 0 26px;max-width:480px}
+  .steps{display:grid;gap:14px;counter-reset:s}
+  .step{border-left:3px solid var(--purple);padding:4px 0 4px 18px}
+  .step b{display:block}
+  .step span{color:var(--muted);font-size:15px}
+  .info{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:14px}
+  .box .tag{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--purple2)}
+  .box h3{font-family:Anton;font-size:38px;line-height:1;text-transform:uppercase}
+  .hours{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:15px;color:var(--muted)}
+  .hours span:nth-child(odd){color:var(--text)}
+  .box .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+  .box .btn{padding:12px 18px;font-size:14px}
+  footer{border-top:1px solid var(--line);padding:40px 0 110px;color:var(--muted);font-size:14px}
+  footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+  footer a:hover{color:var(--text)}
+  .note{margin-top:22px;font-size:12px;color:#6f6a7a;max-width:760px}
+  .float{position:fixed;right:18px;bottom:18px;z-index:30;display:flex;align-items:center;gap:10px;background:var(--wa);color:#06260f;font-weight:700;padding:14px 18px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  .float svg{width:22px;height:22px}
+  @media (max-width:860px){.nav-links{display:none}.classes,.info,.free .grid{grid-template-columns:1fr}section{padding:64px 0}.float span{display:none}.float{padding:15px}}
+</style>
+</head>
+<body>
+<div class="demo">Propuesta de diseño preparada para ON Fitness · No es el sitio oficial</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#inicio" class="logo"><span class="chip">ON</span><span>FITNESS</span></a>
+    <nav class="nav-links">
+      <a href="#clases">Clases</a>
+      <a href="#sedes">Sedes</a>
+      <a href="#reservar">Reservar</a>
+    </nav>
+    <a class="btn btn-main" style="padding:10px 16px;font-size:14px" href="https://onfitnessmaipu.turnosweb.com" target="_blank" rel="noopener">Reservar</a>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero" style="padding:0">
+    <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=2000&auto=format&fit=crop" alt="" />
+    <div class="wrap">
+      <span class="eyebrow">CrossFit · Fitness · Maipú, Mendoza</span>
+      <h1 class="display">ON<br><span>Fitness</span></h1>
+      <p class="lead">CrossFit, Levantamiento y Open Box en tres sedes de Maipú. Elegí la sede que te quede cerca y reservá tu clase desde el celular.</p>
+      <div class="cta-row">
+        <a class="btn btn-main" href="https://onfitnessmaipu.turnosweb.com" target="_blank" rel="noopener">Reservá tu clase</a>
+        <a class="btn btn-ghost js-wa" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.2.5.1.6 0l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2Z"/></svg>
+          Consultar por WhatsApp
+        </a>
+      </div>
+      <div class="badges">
+        <span class="badge">★ <b>4,8</b> en Google · 124 reseñas</span>
+        <span class="badge">📍 <b>3 sedes</b> en Maipú</span>
+        <span class="badge">Aceptamos <b>Wellhub</b></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="clases">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Clases</span>
+        <h2 class="display">Entrená a tu manera</h2>
+        <p>Todas las clases se reservan online: elegís sede, actividad y horario, y ves los cupos libres al instante.</p>
+      </div>
+      <div class="classes">
+        <article class="card"><div class="n">01</div><h3>CrossFit / Funcional</h3><p>Fuerza, gimnásticos y acondicionamiento en clases guiadas, adaptadas a tu nivel.</p></article>
+        <article class="card"><div class="n">02</div><h3>Levantamiento</h3><p>Técnica y fuerza en los levantamientos olímpicos y básicos, con acompañamiento del coach.</p></article>
+        <article class="card"><div class="n">03</div><h3>Open Box</h3><p>Espacio libre para hacer tu rutina o practicar lo que trabajás en clase.</p></article>
+        <article class="card"><div class="n">04</div><h3>Stretching</h3><p>Movilidad y elongación para recuperarte mejor y entrenar sin lesiones.</p></article>
+        <article class="card"><div class="n">05</div><h3>Compete</h3><p>Entrenamiento para quienes se preparan para competir.</p></article>
+        <article class="card"><div class="n">06</div><h3>Comunidad ON</h3><p>Competencias internas, beneficios para socios y un equipo que entrena junto.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="reservar" class="free">
+    <div class="wrap grid">
+      <div>
+        <span class="eyebrow">Reservá online</span>
+        <h2 class="display">Tu lugar,<br>en 3 toques</h2>
+        <p>Desde la web o la app de TurnosWeb: elegís sede, actividad y horario, y te llegan los avisos al celular.</p>
+        <a class="btn btn-main" href="https://onfitnessmaipu.turnosweb.com" target="_blank" rel="noopener">Ver horarios y reservar</a>
+      </div>
+      <div class="steps">
+        <div class="step"><b>1 · Elegí la sede</b><span>Maipú, Liceo o Boedo.</span></div>
+        <div class="step"><b>2 · Elegí actividad y horario</b><span>Ves cuántos lugares quedan.</span></div>
+        <div class="step"><b>3 · Vení a entrenar</b><span>Tu lugar queda reservado.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sedes">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Sedes</span>
+        <h2 class="display">Tres sedes en Maipú</h2>
+        <p>Los horarios de clases de cada sede están en la agenda de reservas.</p>
+      </div>
+      <div class="info" style="grid-template-columns:repeat(3,1fr)">
+        <article class="box">
+          <span class="tag">Maipú</span>
+          <h3>Mansilla 3010</h3>
+          <div class="actions"><a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=On%20Fitness%20Maipu%20Mansilla%203010" target="_blank" rel="noopener">Cómo llegar</a></div>
+        </article>
+        <article class="box">
+          <span class="tag">Liceo Rugby</span>
+          <h3>Boedo y Vieytes</h3>
+          <div class="actions"><a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Boedo%20y%20Vieytes%20Maip%C3%BA%20Mendoza" target="_blank" rel="noopener">Cómo llegar</a></div>
+        </article>
+        <article class="box">
+          <span class="tag">Boedo Camp</span>
+          <h3>Boedo y Acceso Sur</h3>
+          <div class="actions"><a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Boedo%20y%20lateral%20este%20Acceso%20Sur%20Maip%C3%BA%20Mendoza" target="_blank" rel="noopener">Cómo llegar</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span>ON Fitness · Maipú, Mendoza</span>
+      <span><a href="https://www.instagram.com/onfitness/" target="_blank" rel="noopener">Instagram</a> · <a href="tel:+542613666909">261 366-6909</a></span>
+    </div>
+    <p class="note">Propuesta de diseño no oficial. Datos tomados de los perfiles públicos de ON Fitness (Instagram, Google y su agenda de TurnosWeb). La foto principal es de stock y se reemplaza por fotos reales de las sedes.</p>
+  </div>
+</footer>
+
+<a class="float js-wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.2.5.1.6 0l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2Z"/></svg>
+  <span>Escribinos</span>
+</a>
+
+<script>
+  var wa = "https://wa.me/5492613666909?text=" + encodeURIComponent("¡Hola ON Fitness! Quiero consultar por las clases.");
+  document.querySelectorAll(".js-wa").forEach(function(el){ el.href = wa; });
+</script>
+<style>@media (max-width:860px){#sedes .info{grid-template-columns:1fr!important}}</style>
+</body>
+</html>
