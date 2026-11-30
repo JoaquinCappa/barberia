@@ -1,6 +1,9 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { prisma } from "@/lib/prisma";
+import { getLang } from "@/lib/i18n-server";
+import { LangProvider, LangToggle } from "@/components/LangProvider";
 
 type Props = {
   children: React.ReactNode;
@@ -66,6 +69,7 @@ export default async function PublicBusinessLayout({
   }
 
   const theme = business.theme;
+  const lang = await getLang();
 
   const primaryColor = theme?.primaryColor ?? "#fbbf24";
   const backgroundColor = theme?.backgroundColor ?? "#0c0a09";
@@ -83,7 +87,14 @@ export default async function PublicBusinessLayout({
         } as React.CSSProperties
       }
     >
-      {children}
+      <Suspense fallback={children}>
+        <LangProvider lang={lang}>
+          <div className="fixed bottom-4 left-4 z-50 rounded-full shadow-lg" style={{ backgroundColor: "var(--theme-surface)" }}>
+            <LangToggle />
+          </div>
+          {children}
+        </LangProvider>
+      </Suspense>
     </div>
   );
 }

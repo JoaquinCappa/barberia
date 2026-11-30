@@ -2,12 +2,25 @@
 
 import { signIn } from "next-auth/react";
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { getSession } from "next-auth/react";
 import Link from "next/link";
+import { Suspense } from "react";
+import { useCookieLang } from "@/components/LangProvider";
+import { safeNext } from "@/lib/i18n";
 
 export default function LoginPage() {
+  return (
+    <Suspense fallback={null}>
+      <LoginForm />
+    </Suspense>
+  );
+}
+
+function LoginForm() {
   const router = useRouter();
+  const next = safeNext(useSearchParams().get("next"));
+  const { t } = useCookieLang();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -25,14 +38,16 @@ export default function LoginPage() {
     });
 
     if (res?.error) {
-      setError("Email o contraseña incorrectos");
+      setError(t.loginError);
       setLoading(false);
       return;
     }
 
     const session = await getSession();
 
-    if (session?.user?.role === "ADMIN") {
+    if (next && session?.user?.role !== "ADMIN") {
+      router.push(next);
+    } else if (session?.user?.role === "ADMIN") {
       router.push("/dashboard");
     } else {
       router.push("/cuenta");
@@ -43,17 +58,17 @@ export default function LoginPage() {
     <main className="grid min-h-screen place-items-center bg-stone-950 p-6 text-stone-100">
       <div className="w-full max-w-sm rounded-2xl border border-stone-800 bg-stone-900 p-8">
         <h1 className="mt-3 text-2xl font-semibold">
-          Ingresar
+          {t.loginTitle}
         </h1>
 
         <p className="mt-2 text-sm text-stone-400">
-          Accedé a tu cuenta para gestionar tus turnos.
+          {t.loginHint}
         </p>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div>
             <label className="mb-1 block text-sm font-medium text-stone-400">
-              Email
+              {t.email}
             </label>
 
             <input
@@ -68,7 +83,7 @@ export default function LoginPage() {
 
           <div>
             <label className="mb-1 block text-sm font-medium text-stone-400">
-              Contraseña
+              {t.password}
             </label>
 
             <input
@@ -92,17 +107,17 @@ export default function LoginPage() {
             disabled={loading}
             className="w-full rounded-lg bg-amber-400 px-4 py-2 font-semibold text-stone-950 hover:bg-amber-300 disabled:opacity-50"
           >
-            {loading ? "Ingresando..." : "Ingresar"}
+            {loading ? t.loggingIn : t.loginTitle}
           </button>
         </form>
 
         <p className="mt-6 text-center text-sm text-stone-400">
-            ¿No tenés cuenta?{" "}
+            {t.noAccount}{" "}
             <Link
-              href="/registro"
+              href={next ? `/registro?next=${encodeURIComponent(next)}` : "/registro"}
               className="text-amber-400 hover:underline"
             >
-              Crear cuenta
+              {t.createAccount}
             </Link>
         </p>
       </div>

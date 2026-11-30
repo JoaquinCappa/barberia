@@ -1,5 +1,7 @@
 "use client";
 
+import { useLang } from "@/components/LangProvider";
+
 import { useState } from "react";
 import Link from "next/link";
 
@@ -27,6 +29,7 @@ export default function BarberCard({
   bookingHref,
 }: Props) {
   const [showPhotos, setShowPhotos] = useState(false);
+  const { t } = useLang();
 
   return (
     <article
@@ -99,7 +102,7 @@ export default function BarberCard({
               color: "var(--theme-primary)",
             }}
           >
-            {showPhotos ? "Ocultar trabajos" : "Ver trabajos"}
+            {showPhotos ? t.hideWork : t.showWork}
             <span
               className={`transition-transform ${
                 showPhotos ? "rotate-180" : ""
@@ -138,7 +141,7 @@ export default function BarberCard({
                   src={photo.url}
                   alt={
                     photo.caption ||
-                    `Trabajo realizado por ${barber.name}`
+                    t.workAlt(barber.name)
                   }
                   className="aspect-square h-full w-full object-cover"
                 />
@@ -176,7 +179,7 @@ export default function BarberCard({
             color: "var(--theme-background)",
           }}
         >
-          Elegir día y horario →
+          {t.chooseDayAndTime} →
         </Link>
       </div>
     </article>

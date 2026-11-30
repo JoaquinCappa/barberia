@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import BookingSelector from "./BookingSelector";
+import { getDict } from "@/lib/i18n";
+import { getLang } from "@/lib/i18n-server";
 
 type Props = {
   params: Promise<{
@@ -13,6 +15,7 @@ type Props = {
 
 export default async function BarberPage({ params }: Props) {
   const { slug, serviceId, barberId } = await params;
+  const t = getDict(await getLang());
 
   const business = await prisma.business.findUnique({
     where: {
@@ -82,7 +85,7 @@ export default async function BarberPage({ params }: Props) {
                 "color-mix(in srgb, var(--theme-text) 55%, transparent)",
             }}
           >
-            ← Volver a profesionales
+            ← {t.backToBarbers}
           </Link>
 
           {/* Cambiá /cuenta si tu ruta de cuenta tiene otro nombre */}
@@ -96,7 +99,7 @@ export default async function BarberPage({ params }: Props) {
               color: "var(--theme-text)",
             }}
           >
-            Mi cuenta
+            {t.myAccount}
           </Link>
         </div>
 
@@ -167,7 +170,7 @@ export default async function BarberPage({ params }: Props) {
               color: "var(--theme-primary)",
             }}
           >
-            SERVICIO
+            <span className="uppercase">{t.serviceEyebrow}</span>
           </p>
 
           <h2 className="mt-2 text-2xl font-semibold">

@@ -16,6 +16,8 @@ import {
 } from "@/lib/business-theme";
 import { ExpandableBusinessGallery } from "./ClientSections";
 import { mapsLink, whatsappLink } from "@/lib/contact-links";
+import { getDict } from "@/lib/i18n";
+import { getLang } from "@/lib/i18n-server";
 
 type Props = {
   params: Promise<{
@@ -25,6 +27,8 @@ type Props = {
 
 export default async function BarberiaPage({ params }: Props) {
   const { slug } = await params;
+  const lang = await getLang();
+  const t = getDict(lang);
 
   const business = await prisma.business.findUnique({
     where: {
@@ -112,7 +116,7 @@ export default async function BarberiaPage({ params }: Props) {
             {business.coverImageUrl ? (
               <Image
                 src={business.coverImageUrl}
-                alt={`Portada de ${business.name}`}
+                alt={t.coverAlt(business.name)}
                 fill
                 priority
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 1152px"
@@ -122,7 +126,7 @@ export default async function BarberiaPage({ params }: Props) {
               <div className="relative h-full w-full">
                 <Image
                   src={business.logoUrl}
-                  alt={`Logo de ${business.name}`}
+                  alt={t.logoAlt(business.name)}
                   fill
                   priority
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 1152px"
@@ -162,7 +166,7 @@ export default async function BarberiaPage({ params }: Props) {
                   }}
                 >
                   <Scissors size={14} />
-                  BARBERÍA
+                  <span className="uppercase">{t.business}</span>
                 </div>
 
                 <h1
@@ -231,7 +235,7 @@ export default async function BarberiaPage({ params }: Props) {
                   <a
                     href={whatsappLink(
                       business.phone,
-                      `Hola ${business.name}! Quería hacer una consulta.`,
+                      t.whatsappText(business.name),
                     )!}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -242,7 +246,7 @@ export default async function BarberiaPage({ params }: Props) {
                       color: "#0b2e17",
                     }}
                   >
-                    Escribinos por WhatsApp
+                    {t.whatsapp}
                   </a>
                 )}
               </div>
@@ -268,11 +272,11 @@ export default async function BarberiaPage({ params }: Props) {
               }}
             >
               <Scissors size={14} />
-              SERVICIOS
+              <span className="uppercase">{t.servicesEyebrow}</span>
             </div>
 
             <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
-              Elegí tu servicio
+              {t.chooseService}
             </h2>
 
             <p
@@ -281,8 +285,7 @@ export default async function BarberiaPage({ params }: Props) {
                 opacity: 0.65,
               }}
             >
-              Seleccioná el servicio que querés realizar para ver los turnos
-              disponibles.
+              {t.chooseServiceHint}
             </p>
           </div>
 
@@ -304,7 +307,7 @@ export default async function BarberiaPage({ params }: Props) {
               />
 
               <p className="text-sm opacity-60">
-                Esta barbería todavía no tiene servicios disponibles.
+                {t.noServices}
               </p>
             </div>
           ) : (
@@ -377,7 +380,7 @@ export default async function BarberiaPage({ params }: Props) {
                           : theme.backgroundColor,
                       }}
                     >
-                      Elegir
+                      {t.choose}
 
                       <ArrowRight
                         size={15}
@@ -399,7 +402,7 @@ export default async function BarberiaPage({ params }: Props) {
             opacity: 0.5,
           }}
         >
-          Reservá tu turno de forma rápida y sencilla.
+          {t.footer}
         </footer>
       </div>
     </main>

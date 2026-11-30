@@ -1,5 +1,7 @@
 "use client";
 
+import { useLang } from "@/components/LangProvider";
+
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -44,6 +46,7 @@ export function ExpandableBusinessGallery({
   businessName: string;
 }) {
   const [expanded, setExpanded] = useState(false);
+  const { t } = useLang();
 
   if (photos.length === 0) {
     return null;
@@ -53,7 +56,7 @@ export function ExpandableBusinessGallery({
     <section className="mt-6 sm:mt-8">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
-          Galería
+          {t.gallery}
         </h2>
 
         <button
@@ -69,7 +72,7 @@ export function ExpandableBusinessGallery({
         >
           <ImageIcon size={16} />
 
-          {expanded ? "Ocultar fotos" : "Ver fotos del lugar"}
+          {expanded ? t.hidePhotos : t.showPlacePhotos}
 
           {expanded ? (
             <ChevronUp size={16} />
@@ -92,7 +95,7 @@ export function ExpandableBusinessGallery({
             >
               <Image
                 src={photo.url}
-                alt={photo.caption ?? `Foto de ${businessName}`}
+                alt={photo.caption ?? t.photoAlt(businessName)}
                 fill
                 sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 33vw"
                 className="object-cover transition-transform duration-500 hover:scale-105"
@@ -127,6 +130,7 @@ export function BarberCard({
   businessSlug: string;
 }) {
   const [expanded, setExpanded] = useState(false);
+  const { t } = useLang();
 
   const firstName = barber.name.split(" ")[0];
 
@@ -234,7 +238,7 @@ export function BarberCard({
             >
               <ImageIcon size={14} />
 
-              {expanded ? "Ocultar trabajos" : "Ver trabajos"}
+              {expanded ? t.hideWork : t.showWork}
 
               {expanded ? (
                 <ChevronUp size={14} />
@@ -263,7 +267,7 @@ export function BarberCard({
             >
               <Image
                 src={photo.url}
-                alt={photo.caption ?? `Trabajo de ${barber.name}`}
+                alt={photo.caption ?? t.workAlt(barber.name)}
                 fill
                 sizes="(max-width: 640px) 33vw, 15vw"
                 className="object-cover transition-transform duration-500 hover:scale-110"

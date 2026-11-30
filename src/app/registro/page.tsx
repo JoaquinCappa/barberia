@@ -1,14 +1,26 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { Suspense, useActionState, useEffect, useState } from "react";
 import { signIn } from "next-auth/react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useCookieLang } from "@/components/LangProvider";
+import { safeNext } from "@/lib/i18n";
 import Link from "next/link";
 
 import { registerCustomer } from "@/lib/actions/customer-auth";
 
 export default function RegistroPage() {
+  return (
+    <Suspense fallback={null}>
+      <RegistroForm />
+    </Suspense>
+  );
+}
+
+function RegistroForm() {
   const router = useRouter();
+  const next = safeNext(useSearchParams().get("next"));
+  const { t } = useCookieLang();
 
   const [state, formAction, pending] = useActionState(
     registerCustomer,
@@ -29,12 +41,12 @@ export default function RegistroPage() {
       redirect: false,
     }).then((res) => {
       if (res?.ok) {
-        router.push("/cliente");
+        router.push(next ?? "/cliente");
       } else {
         router.push("/login");
       }
     });
-  }, [state, loggingIn, router]);
+  }, [state, loggingIn, router, next]);
 
   return (
     <main className="grid min-h-screen place-items-center bg-stone-950 px-6 text-stone-100">
@@ -46,11 +58,11 @@ export default function RegistroPage() {
           </p>
 
           <h1 className="mt-4 text-3xl font-semibold tracking-tight">
-            Creá tu cuenta
+            {t.registerTitle}
           </h1>
 
           <p className="mt-2 text-sm text-stone-400">
-            Reservá turnos más rápido y tené todos tus turnos en un solo lugar.
+            {t.registerHint}
           </p>
         </div>
 
@@ -60,7 +72,7 @@ export default function RegistroPage() {
 
             <div>
               <label className="mb-1.5 block text-sm font-medium text-stone-300">
-                Nombre
+                {t.name}
               </label>
 
               <input
@@ -75,7 +87,7 @@ export default function RegistroPage() {
 
             <div>
               <label className="mb-1.5 block text-sm font-medium text-stone-300">
-                Email
+                {t.email}
               </label>
 
               <input
@@ -90,7 +102,7 @@ export default function RegistroPage() {
 
             <div>
               <label className="mb-1.5 block text-sm font-medium text-stone-300">
-                Teléfono
+                {t.phone}
               </label>
 
               <input
@@ -105,7 +117,7 @@ export default function RegistroPage() {
 
             <div>
               <label className="mb-1.5 block text-sm font-medium text-stone-300">
-                Contraseña
+                {t.password}
               </label>
 
               <input
@@ -114,7 +126,7 @@ export default function RegistroPage() {
                 required
                 minLength={8}
                 autoComplete="new-password"
-                placeholder="Mínimo 8 caracteres"
+                placeholder={t.passwordMin}
                 className="w-full rounded-xl border border-stone-700 bg-stone-800 px-4 py-3 text-sm text-stone-100 outline-none transition placeholder:text-stone-600 focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
               />
             </div>
@@ -131,34 +143,34 @@ export default function RegistroPage() {
               className="w-full rounded-xl bg-amber-400 px-4 py-3 text-sm font-semibold text-stone-950 transition hover:bg-amber-300 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {pending
-                ? "Creando cuenta..."
+                ? t.creatingAccount
                 : loggingIn
-                  ? "Ingresando..."
-                  : "Crear cuenta"}
+                  ? t.loggingIn
+                  : t.createAccount}
             </button>
           </form>
 
           <div className="my-6 flex items-center gap-3">
             <div className="h-px flex-1 bg-stone-800" />
 
-            <span className="text-xs text-stone-600">O</span>
+            <span className="text-xs text-stone-600">{t.or}</span>
 
             <div className="h-px flex-1 bg-stone-800" />
           </div>
 
           <p className="text-center text-sm text-stone-400">
-            ¿Ya tenés una cuenta?{" "}
+            {t.haveAccount}{" "}
             <Link
-              href="/login"
+              href={next ? `/login?next=${encodeURIComponent(next)}` : "/login"}
               className="font-medium text-amber-400 hover:text-amber-300"
             >
-              Ingresar
+              {t.loginTitle}
             </Link>
           </p>
         </div>
 
         <p className="mt-6 text-center text-xs text-stone-600">
-          Al crear tu cuenta vas a poder gestionar tus turnos desde Agenda.
+          {t.registerFooter}
         </p>
       </div>
     </main>

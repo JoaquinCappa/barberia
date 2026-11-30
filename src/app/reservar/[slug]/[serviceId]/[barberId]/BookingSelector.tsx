@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { useLang } from "@/components/LangProvider";
+import { locales } from "@/lib/i18n";
 
 type Props = {
   businessId: string;
@@ -48,7 +50,7 @@ function stringToDate(date: string) {
   return new Date(year, month - 1, day);
 }
 
-function generateDays(startDate: Date): Day[] {
+function generateDays(startDate: Date, locale: string): Day[] {
   const days: Day[] = [];
 
   for (let i = 0; i < 7; i++) {
@@ -58,7 +60,7 @@ function generateDays(startDate: Date): Day[] {
     days.push({
       date: dateToString(date),
 
-      dayName: new Intl.DateTimeFormat("es-AR", {
+      dayName: new Intl.DateTimeFormat(locale, {
         weekday: "short",
       })
         .format(date)
@@ -67,7 +69,7 @@ function generateDays(startDate: Date): Day[] {
 
       dayNumber: date.getDate(),
 
-      month: new Intl.DateTimeFormat("es-AR", {
+      month: new Intl.DateTimeFormat(locale, {
         month: "short",
       })
         .format(date)
@@ -98,6 +100,9 @@ export default function BookingSelector({
   priceInCents,
 }: Props) {
   const router = useRouter();
+  const pathname = usePathname();
+  const { lang, t } = useLang();
+  const locale = locales[lang];
 
   const argentinaToday = useMemo(() => {
     const today = getArgentinaToday();
@@ -109,8 +114,8 @@ export default function BookingSelector({
     useState(argentinaToday);
 
   const days = useMemo(
-    () => generateDays(visibleStartDate),
-    [visibleStartDate],
+    () => generateDays(visibleStartDate, locale),
+    [visibleStartDate, locale],
   );
 
   const [selectedDate, setSelectedDate] = useState(
@@ -157,7 +162,7 @@ export default function BookingSelector({
 
         if (!response.ok) {
           throw new Error(
-            data.error ?? "No se pudieron cargar los horarios.",
+            t.loadTimesError,
           );
         }
 
@@ -170,7 +175,7 @@ export default function BookingSelector({
         setError(
           error instanceof Error
             ? error.message
-            : "No se pudieron cargar los horarios.",
+            : t.loadTimesError,
         );
       } finally {
         setLoading(false);
@@ -178,7 +183,7 @@ export default function BookingSelector({
     }
 
     loadSlots();
-  }, [selectedDate, businessId, barberId, serviceId]);
+  }, [selectedDate, businessId, barberId, serviceId, t.loadTimesError]);
 
   function selectDate(date: string) {
     setSelectedDate(date);
@@ -280,9 +285,15 @@ export default function BookingSelector({
 
       const data = await response.json();
 
+      if (response.status === 401) {
+        setError(t.loginToBook);
+        router.push(`/login?next=${encodeURIComponent(pathname)}`);
+        return;
+      }
+
       if (!response.ok) {
         throw new Error(
-          data.error ?? "No se pudo confirmar el turno.",
+          lang === "es" && data.error ? data.error : t.confirmError,
         );
       }
 
@@ -297,7 +308,7 @@ export default function BookingSelector({
       setError(
         error instanceof Error
           ? error.message
-          : "No se pudo confirmar el turno.",
+          : t.confirmError,
       );
     } finally {
       setConfirming(false);
@@ -322,11 +333,11 @@ export default function BookingSelector({
         className="text-xs font-semibold tracking-[0.2em] sm:text-sm"
         style={{ color: themePrimary }}
       >
-        FECHA
+        <span className="uppercase">{t.dateEyebrow}</span>
       </p>
 
       <h2 className="mt-2 text-2xl font-semibold sm:text-3xl">
-        Elegí el día
+        {t.chooseDay}
       </h2>
 
       <p
@@ -335,7 +346,7 @@ export default function BookingSelector({
           color: `color-mix(in srgb, ${themeText} 55%, transparent)`,
         }}
       >
-        Seleccioná cuándo querés reservar tu turno.
+        {t.chooseDayHint}
       </p>
 
       <div
@@ -435,7 +446,7 @@ export default function BookingSelector({
             <path d="M16 2v4M8 2v4M3 10h18" />
           </svg>
 
-          Calendario
+          {t.calendar}
         </button>
 
         {calendarOpen && (
@@ -450,7 +461,7 @@ export default function BookingSelector({
               <button
                 type="button"
                 onClick={previousMonth}
-                aria-label="Mes anterior"
+                aria-label={t.prevMonth}
                 className="h-9 w-9 rounded-lg transition"
                 style={{
                   color: themeText,
@@ -460,7 +471,7 @@ export default function BookingSelector({
               </button>
 
               <p className="text-sm font-semibold capitalize">
-                {new Intl.DateTimeFormat("es-AR", {
+                {new Intl.DateTimeFormat(locale, {
                   month: "long",
                   year: "numeric",
                 }).format(calendarMonth)}
@@ -469,7 +480,7 @@ export default function BookingSelector({
               <button
                 type="button"
                 onClick={nextMonth}
-                aria-label="Mes siguiente"
+                aria-label={t.nextMonth}
                 className="h-9 w-9 rounded-lg transition"
                 style={{
                   color: themeText,
@@ -480,15 +491,7 @@ export default function BookingSelector({
             </div>
 
             <div className="mt-5 grid grid-cols-7 gap-1 text-center">
-              {[
-                "LU",
-                "MA",
-                "MI",
-                "JU",
-                "VI",
-                "SA",
-                "DO",
-              ].map((day) => (
+              {t.weekShort.map((day) => (
                 <p
                   key={day}
                   className="py-1 text-[10px] font-semibold"
@@ -558,7 +561,7 @@ export default function BookingSelector({
                   opacity: 0.45,
                 }}
               >
-                Seleccioná una fecha para verla entre los próximos días.
+                {t.calendarHint}
               </p>
             </div>
           </div>
@@ -571,11 +574,11 @@ export default function BookingSelector({
             className="text-xs font-semibold tracking-[0.2em] sm:text-sm"
             style={{ color: themePrimary }}
           >
-            HORARIOS
+            <span className="uppercase">{t.timesEyebrow}</span>
           </p>
 
           <h3 className="mt-2 text-2xl font-semibold sm:text-3xl">
-            Elegí el horario
+            {t.chooseTime}
           </h3>
 
           {loading ? (
@@ -590,7 +593,7 @@ export default function BookingSelector({
                 className="text-sm"
                 style={{ opacity: 0.55 }}
               >
-                Buscando horarios disponibles...
+                {t.loadingTimes}
               </p>
             </div>
           ) : slots.length === 0 ? (
@@ -605,7 +608,7 @@ export default function BookingSelector({
                 className="text-sm"
                 style={{ opacity: 0.55 }}
               >
-                No hay horarios disponibles para este día.
+                {t.noTimes}
               </p>
             </div>
           ) : (
@@ -615,7 +618,7 @@ export default function BookingSelector({
                   className="mt-4 text-sm font-medium"
                   style={{ color: themePrimary }}
                 >
-                  Queda un solo horario disponible para este día.
+                  {t.oneTimeLeft}
                 </p>
               )}
 
@@ -685,22 +688,22 @@ export default function BookingSelector({
                 className="text-xs uppercase tracking-wider"
                 style={{ opacity: 0.45 }}
               >
-                Resumen del turno
+                {t.summary}
               </p>
 
               <div className="mt-3 space-y-2 text-sm">
                 <div className="flex items-center justify-between gap-4">
-                  <span style={{ opacity: 0.6 }}>Servicio</span>
+                  <span style={{ opacity: 0.6 }}>{t.labelService}</span>
                   <span className="text-right font-medium">
                     {serviceName}
                   </span>
                 </div>
 
                 <div className="flex items-center justify-between gap-4">
-                  <span style={{ opacity: 0.6 }}>Fecha</span>
+                  <span style={{ opacity: 0.6 }}>{t.labelDate}</span>
                   <span className="text-right font-medium capitalize">
                     {stringToDate(selectedDate).toLocaleDateString(
-                      "es-AR",
+                      locale,
                       {
                         weekday: "long",
                         day: "numeric",
@@ -711,7 +714,7 @@ export default function BookingSelector({
                 </div>
 
                 <div className="flex items-center justify-between gap-4">
-                  <span style={{ opacity: 0.6 }}>Hora</span>
+                  <span style={{ opacity: 0.6 }}>{t.labelTime}</span>
                   <span className="font-medium">
                     {formatTime(selectedSlot)}
                   </span>
@@ -723,7 +726,7 @@ export default function BookingSelector({
                     borderColor: `color-mix(in srgb, ${themeText} 10%, transparent)`,
                   }}
                 >
-                  <span style={{ opacity: 0.6 }}>Precio</span>
+                  <span style={{ opacity: 0.6 }}>{t.labelPrice}</span>
                   <span
                     className="text-lg font-semibold"
                     style={{ color: themePrimary }}
@@ -744,7 +747,7 @@ export default function BookingSelector({
                 color: themeBackground,
               }}
             >
-              {confirming ? "Confirmando..." : "Confirmar turno"}
+              {confirming ? t.confirming : t.confirm}
             </button>
           </div>
         )}
@@ -761,11 +764,11 @@ export default function BookingSelector({
             }}
           >
             <p className="text-lg font-semibold">
-              Turno confirmado
+              {t.confirmed}
             </p>
 
             <p className="mt-1 text-sm opacity-80">
-              Redirigiendo a tu cuenta...
+              {t.redirecting}
             </p>
           </div>
         )}

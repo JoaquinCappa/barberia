@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import BarberCard from "./BarberCard";
+import { getDict } from "@/lib/i18n";
+import { getLang } from "@/lib/i18n-server";
 
 type Props = {
   params: Promise<{
@@ -12,6 +14,7 @@ type Props = {
 
 export default async function ServicePage({ params }: Props) {
   const { slug, serviceId } = await params;
+  const t = getDict(await getLang());
 
   const business = await prisma.business.findUnique({
     where: {
@@ -83,7 +86,7 @@ export default async function ServicePage({ params }: Props) {
             color: "var(--theme-primary)",
           }}
         >
-          ← Volver a servicios
+          ← {t.backToServices}
         </Link>
 
         {/* Servicio seleccionado */}
@@ -149,11 +152,11 @@ export default async function ServicePage({ params }: Props) {
                 color: "var(--theme-primary)",
               }}
             >
-              PROFESIONAL
+              <span className="uppercase">{t.professionalEyebrow}</span>
             </p>
 
             <h2 className="mt-2 text-2xl font-semibold">
-              Elegí tu barbero
+              {t.chooseBarber}
             </h2>
 
             <p
@@ -163,8 +166,7 @@ export default async function ServicePage({ params }: Props) {
                   "color-mix(in srgb, var(--theme-text) 55%, transparent)",
               }}
             >
-              Seleccioná quién querés que te atienda para ver los días y
-              horarios disponibles.
+              {t.chooseBarberHint}
             </p>
           </div>
 
@@ -184,7 +186,7 @@ export default async function ServicePage({ params }: Props) {
                     "color-mix(in srgb, var(--theme-text) 55%, transparent)",
                 }}
               >
-                Esta barbería todavía no tiene barberos disponibles.
+                {t.noBarbers}
               </p>
             </div>
           ) : (
