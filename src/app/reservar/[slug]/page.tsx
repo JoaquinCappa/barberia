@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
-  ArrowLeft,
   ArrowRight,
   Clock,
   MapPin,
@@ -16,6 +15,7 @@ import {
   getThemeRadius,
 } from "@/lib/business-theme";
 import { ExpandableBusinessGallery } from "./ClientSections";
+import { mapsLink, whatsappLink } from "@/lib/contact-links";
 
 type Props = {
   params: Promise<{
@@ -93,22 +93,9 @@ export default async function BarberiaPage({ params }: Props) {
       }}
     >
       <div className="mx-auto w-full max-w-5xl">
-        {/* Navegación */}
-        <Link
-          href="/reservar"
-          className="group inline-flex items-center gap-2 text-sm transition-opacity hover:opacity-100"
-          style={{
-            color: theme.textColor,
-            opacity: 0.65,
-          }}
-        >
-          <ArrowLeft size={16} />
-          Volver a barberías
-        </Link>
-
         {/* Cabecera principal */}
         <section
-          className="mt-4 overflow-hidden border shadow-sm sm:mt-6"
+          className="overflow-hidden border shadow-sm"
           style={{
             borderRadius: radius,
             borderColor: theme.surfaceColor,
@@ -209,9 +196,15 @@ export default async function BarberiaPage({ params }: Props) {
                         color: theme.primaryColor,
                       }}
                     />
-                    <span style={{ opacity: 0.75 }}>
+                    <a
+                      href={mapsLink(business.address)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline-offset-4 hover:underline"
+                      style={{ opacity: 0.75 }}
+                    >
                       {business.address}
-                    </span>
+                    </a>
                   </div>
                 )}
 
@@ -224,10 +217,33 @@ export default async function BarberiaPage({ params }: Props) {
                         color: theme.primaryColor,
                       }}
                     />
-                    <span style={{ opacity: 0.75 }}>
+                    <a
+                      href={`tel:${business.phone.replace(/[^\d+]/g, "")}`}
+                      className="underline-offset-4 hover:underline"
+                      style={{ opacity: 0.75 }}
+                    >
                       {business.phone}
-                    </span>
+                    </a>
                   </div>
+                )}
+
+                {theme.showPhone && business.phone && whatsappLink(business.phone) && (
+                  <a
+                    href={whatsappLink(
+                      business.phone,
+                      `Hola ${business.name}! Quería hacer una consulta.`,
+                    )!}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold transition-opacity hover:opacity-90"
+                    style={{
+                      borderRadius: radius,
+                      backgroundColor: "#25D366",
+                      color: "#0b2e17",
+                    }}
+                  >
+                    Escribinos por WhatsApp
+                  </a>
                 )}
               </div>
             </div>
