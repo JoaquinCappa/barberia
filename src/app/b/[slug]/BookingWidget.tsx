@@ -7,8 +7,14 @@ type Service = { id: string; name: string; priceInCents: number; durationMinutes
 type Barber = { id: string; name: string; imageUrl: string | null };
 type Business = { id: string; slug: string; name: string };
 
+const priceFormatter = new Intl.NumberFormat("es-AR", {
+  style: "currency",
+  currency: "ARS",
+  maximumFractionDigits: 0,
+});
+
 function formatPrice(cents: number) {
-  return `$${(cents / 100).toFixed(2)}`;
+  return priceFormatter.format(cents / 100);
 }
 
 function formatTime(iso: string) {

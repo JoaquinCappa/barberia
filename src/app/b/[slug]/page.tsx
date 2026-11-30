@@ -1,6 +1,37 @@
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
+import type { Metadata } from "next";
 import BookingWidget from "./BookingWidget";
+
+export async function generateMetadata(props: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await props.params;
+  const business = await prisma.business.findUnique({
+    where: { slug },
+    select: { name: true, description: true, logoUrl: true },
+  });
+
+  if (!business) return { title: "Negocio no encontrado" };
+
+  const title = `${business.name} | Reservá tu turno online`;
+  const description =
+    business.description ??
+    `Reservá tu turno en ${business.name}: elegí servicio, profesional y horario.`;
+
+  return {
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      siteName: business.name,
+      locale: "es_AR",
+      type: "website",
+      ...(business.logoUrl ? { images: [{ url: business.logoUrl }] } : {}),
+    },
+  };
+}
 
 export default async function BusinessPublicPage(props: {
   params: Promise<{ slug: string }>;
