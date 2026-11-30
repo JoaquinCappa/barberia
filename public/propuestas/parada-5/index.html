@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Parada 5 | Fútbol 5 y cumpleaños en Mendoza · Propuesta de sitio web</title>
+<meta name="description" content="Propuesta de sitio web para Parada 5: alquiler de canchas de fútbol 5 y cumpleaños en Videla Castillo 2526, Mendoza." />
+<meta property="og:title" content="Parada 5 · Propuesta de sitio web" />
+<meta property="og:description" content="Canchas de fútbol 5 y cumpleaños con salón en Videla Castillo 2526, Mendoza." />
+<meta property="og:image" content="https://images.unsplash.com/photo-1529900748604-07564a03e7a6?q=80&w=1200&h=630&auto=format&fit=crop" />
+<meta property="og:locale" content="es_AR" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{--bg:#07130c;--panel:#0d1f14;--line:#1d3a27;--text:#eef7f0;--muted:#97b4a0;--green:#2fd06b;--lime:#c6f432;--wa:#25D366}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .display{font-family:"Bebas Neue",Impact,sans-serif;letter-spacing:.02em;line-height:.92}
+  .demo{background:var(--lime);color:#13200a;font-size:13px;font-weight:600;text-align:center;padding:8px 16px}
+  header{position:sticky;top:0;z-index:20;background:rgba(7,19,12,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center;gap:10px}
+  .logo .n{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--green);color:#04210f;font-family:"Bebas Neue";font-size:26px}
+  .logo b{font-family:"Bebas Neue";font-size:28px;letter-spacing:.06em}
+  .nav-links{display:flex;gap:26px;font-size:14px;color:var(--muted)}
+  .nav-links a:hover{color:var(--text)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 24px;border-radius:10px;font-weight:700;font-size:15px;border:0;cursor:pointer;font-family:inherit;transition:transform .15s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-main{background:var(--green);color:#04210f}
+  .btn-ghost{border:1px solid var(--line);color:var(--text);background:transparent}
+  .btn svg{width:20px;height:20px}
+  .hero{position:relative;min-height:84vh;display:flex;align-items:flex-end;overflow:hidden}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.42) saturate(1.1)}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,19,12,.1),rgba(7,19,12,.7) 55%,var(--bg))}
+  .hero .wrap{position:relative;z-index:1;padding:120px 20px 64px}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--lime)}
+  .hero h1{font-size:clamp(70px,15vw,170px);margin:12px 0 16px}
+  .hero h1 span{color:var(--green)}
+  .lead{max-width:560px;font-size:18px;color:#d7e9dc}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .badge{border:1px solid var(--line);background:rgba(13,31,20,.75);border-radius:999px;padding:8px 14px;font-size:13px;color:#d7e9dc}
+  .badge b{color:var(--text)}
+  section{padding:88px 0}
+  .head{margin-bottom:40px}
+  .head h2{font-size:clamp(48px,8vw,86px);margin-top:8px}
+  .head p{color:var(--muted);max-width:580px;margin-top:10px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .big{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:14px}
+  .big .tag{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}
+  .big h3{font-family:"Bebas Neue";font-size:52px;line-height:.95}
+  .big ul{list-style:none;display:grid;gap:8px;color:#d7e9dc}
+  .big li::before{content:"✓";color:var(--green);font-weight:700;margin-right:10px}
+  .big .btn{margin-top:auto;align-self:flex-start}
+  .book{background:linear-gradient(135deg,#0f2a19,#07130c 70%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .book .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+  .form{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px;display:grid;gap:20px}
+  .label{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+  .opts{display:flex;flex-wrap:wrap;gap:8px}
+  .opt{border:1px solid var(--line);background:#081a0f;color:var(--text);border-radius:10px;padding:10px 14px;font-size:14px;cursor:pointer;font-family:inherit}
+  .opt.on{background:var(--green);border-color:var(--green);color:#04210f;font-weight:700}
+  .opt small{display:block;font-size:11px;opacity:.75}
+  .summary{font-size:14px;color:var(--muted);min-height:22px}
+  .points{display:grid;gap:14px;margin-top:22px}
+  .point{border-left:3px solid var(--green);padding:2px 0 2px 16px}
+  .point b{display:block}
+  .point span{color:var(--muted);font-size:15px}
+  .info{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:14px}
+  .box .tag{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}
+  .box h3{font-family:"Bebas Neue";font-size:44px;line-height:1}
+  .hours{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:15px;color:var(--muted)}
+  .hours span:nth-child(odd){color:var(--text)}
+  .box .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+  .box .btn{padding:12px 18px;font-size:14px}
+  footer{border-top:1px solid var(--line);padding:40px 0 110px;color:var(--muted);font-size:14px}
+  footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+  .note{margin-top:22px;font-size:12px;color:#5f7d68;max-width:780px}
+  .float{position:fixed;right:18px;bottom:18px;z-index:30;display:flex;align-items:center;gap:10px;background:var(--wa);color:#06260f;font-weight:700;padding:14px 18px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  .float svg{width:22px;height:22px}
+  @media (max-width:860px){.nav-links{display:none}.two,.info,.book .grid{grid-template-columns:1fr}section{padding:64px 0}.float span{display:none}.float{padding:15px}}
+</style>
+</head>
+<body>
+<div class="demo">Propuesta de diseño preparada para Parada 5 · No es el sitio oficial</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#inicio" class="logo"><span class="n">5</span><b>PARADA 5</b></a>
+    <nav class="nav-links">
+      <a href="#canchas">Canchas</a>
+      <a href="#cumples">Cumpleaños</a>
+      <a href="#reservar">Reservar</a>
+      <a href="#ubicacion">Ubicación</a>
+    </nav>
+    <a class="btn btn-main" style="padding:10px 16px;font-size:14px" href="#reservar">Reservar</a>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero" style="padding:0">
+    <img src="https://images.unsplash.com/photo-1529900748604-07564a03e7a6?q=80&w=2000&auto=format&fit=crop" alt="" />
+    <div class="wrap">
+      <span class="eyebrow">Fútbol 5 · Cumpleaños · Ciudad de Mendoza</span>
+      <h1 class="display">Parada <span>5</span></h1>
+      <p class="lead">Alquilá cancha para el partido con amigos o festejá el cumple de los chicos jugando a la pelota, con salón y espacio afuera para los grandes.</p>
+      <div class="cta-row">
+        <a class="btn btn-main" href="#reservar">Reservar cancha o cumple</a>
+        <a class="btn btn-ghost js-wa" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.2.5.1.6 0l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2Z"/></svg>
+          Consultar por WhatsApp
+        </a>
+      </div>
+      <div class="badges">
+        <span class="badge"><b>277</b> reseñas en Google</span>
+        <span class="badge">🎂 Cumpleaños con salón</span>
+        <span class="badge">📍 Videla Castillo 2526</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Qué ofrecemos</span><h2 class="display">Cancha y festejo</h2></div>
+      <div class="two">
+        <article class="big" id="canchas">
+          <span class="tag">Alquiler de cancha</span>
+          <h3>Fútbol 5</h3>
+          <ul>
+            <li>Partidos de día y de noche</li>
+            <li>Turnos de lunes a sábado desde las 9</li>
+            <li>Baños y lugar cómodo para esperar</li>
+          </ul>
+          <a class="btn btn-main" href="#reservar">Reservar cancha</a>
+        </article>
+        <article class="big" id="cumples">
+          <span class="tag">Cumpleaños</span>
+          <h3>El cumple jugando</h3>
+          <ul>
+            <li>Los chicos juegan en la cancha mientras los grandes miran</li>
+            <li>Salón amplio con mesas y sillas, y lugar afuera</li>
+            <li>Heladera para bebidas y la torta</li>
+            <li>Personal atento durante todo el festejo</li>
+          </ul>
+          <a class="btn btn-main" href="#reservar">Consultar fecha</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="reservar" class="book">
+    <div class="wrap grid">
+      <div>
+        <span class="eyebrow">Reservas</span>
+        <h2 class="display" style="font-size:clamp(48px,8vw,86px);margin-top:8px">Reservá en<br>un minuto</h2>
+        <div class="points">
+          <div class="point"><b>1 · Cancha o cumple</b><span>Elegí qué querés reservar.</span></div>
+          <div class="point"><b>2 · Día y horario</b><span>Lunes a sábado, de 9 a 23.</span></div>
+          <div class="point"><b>3 · Confirmá</b><span>Te llega el pedido armado por WhatsApp.</span></div>
+        </div>
+      </div>
+      <div class="form">
+        <div><div class="label">¿Qué querés reservar?</div><div class="opts" id="svc"></div></div>
+        <div><div class="label">Día</div><div class="opts" id="days"></div></div>
+        <div><div class="label">Horario</div><div class="opts" id="times"></div></div>
+        <div class="summary" id="sum">Elegí qué, día y horario.</div>
+        <a class="btn btn-main" id="go" href="#" target="_blank" rel="noopener" style="opacity:.5;pointer-events:none">Pedir esta reserva</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="ubicacion">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Horarios y ubicación</span><h2 class="display">Dónde estamos</h2></div>
+      <div class="info">
+        <article class="box">
+          <span class="tag">Horarios</span>
+          <h3>Lunes a sábado</h3>
+          <div class="hours">
+            <span>Lun, Mié a Sáb</span><span>9:00 – 23:00</span>
+            <span>Martes</span><span>9:00 – 22:00</span>
+            <span>Domingo</span><span>Cerrado</span>
+          </div>
+          <div class="actions"><a class="btn btn-main" href="#reservar">Reservar</a></div>
+        </article>
+        <article class="box">
+          <span class="tag">Ubicación</span>
+          <h3>Videla Castillo 2526</h3>
+          <p style="color:#d7e9dc">Ciudad de Mendoza</p>
+          <div class="actions">
+            <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Parada%205%20Videla%20Castillo%202526%20Mendoza" target="_blank" rel="noopener">Cómo llegar</a>
+            <a class="btn btn-ghost js-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span>Parada 5 · Fútbol 5 y cumpleaños · Mendoza</span>
+      <span><a href="tel:+542615870450">261 587-0450</a></span>
+    </div>
+    <p class="note">Propuesta de diseño no oficial. Datos tomados de la ficha pública de Parada 5 en Google Maps y de lo que cuentan sus clientes en las reseñas. La foto es de stock y se reemplaza por fotos reales de la cancha y el salón. En la versión final se suman precios, combos de cumpleaños y una agenda online.</p>
+  </div>
+</footer>
+
+<a class="float js-wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.2.5.1.6 0l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2Z"/></svg>
+  <span>Escribinos</span>
+</a>
+
+<script>
+  var PHONE = "5492615870450";
+  function wa(t){ return "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(t); }
+  document.querySelectorAll(".js-wa").forEach(function(el){ el.href = wa("¡Hola Parada 5! Quiero consultar por una reserva."); });
+
+  var services = ["Cancha de fútbol 5","Cumpleaños"];
+  var state = {svc:null, day:null, time:null};
+  var dn = ["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
+  var days = [], d = new Date();
+  while (days.length < 7) { d.setDate(d.getDate()+1); if (d.getDay()!==0) days.push(new Date(d)); }
+  function timesFor(){
+    var end = (state.day!==null && days[state.day].getDay()===2) ? 21 : 22, out = [];
+    for (var h = 9; h <= end; h++) out.push(String(h).padStart(2,"0")+":00");
+    return out;
+  }
+  function render(id, items, key, label){
+    var box = document.getElementById(id); box.innerHTML = "";
+    items.forEach(function(it, i){
+      var b = document.createElement("button"); b.type = "button"; b.className = "opt" + (state[key]===i ? " on" : "");
+      b.innerHTML = label(it); b.onclick = function(){ state[key] = i; if (key==="day") state.time = null; draw(); }; box.appendChild(b);
+    });
+  }
+  function fmt(x){ return dn[x.getDay()] + " " + x.getDate() + "/" + (x.getMonth()+1); }
+  function draw(){
+    var times = timesFor();
+    render("svc", services, "svc", function(s){ return s; });
+    render("days", days, "day", function(x){ return dn[x.getDay()] + "<small>" + x.getDate() + "/" + (x.getMonth()+1) + "</small>"; });
+    render("times", times, "time", function(t){ return t; });
+    var ok = state.svc!==null && state.day!==null && state.time!==null, go = document.getElementById("go");
+    if (ok) {
+      var txt = services[state.svc] + " · " + fmt(days[state.day]) + " · " + times[state.time] + " hs";
+      document.getElementById("sum").textContent = txt;
+      go.href = wa("¡Hola Parada 5! Quiero reservar: " + txt + ". ¿Está disponible?");
+      go.style.opacity = 1; go.style.pointerEvents = "auto";
+    } else { document.getElementById("sum").textContent = "Elegí qué, día y horario."; go.style.opacity = .5; go.style.pointerEvents = "none"; }
+  }
+  draw();
+</script>
+</body>
+</html>
