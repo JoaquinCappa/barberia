@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Black Jack's Barbería | Mendoza · Propuesta de sitio web</title>
+<meta name="description" content="Propuesta de sitio web para Black Jack's Barbería: turnos por WhatsApp, dos sucursales y atención en inglés." />
+<meta property="og:title" content="Black Jack's Barbería · Propuesta de sitio web" />
+<meta property="og:description" content="Corte y barba en Ciudad y Godoy Cruz. Reservá tu turno por WhatsApp. We speak English." />
+<meta property="og:image" content="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=1200&h=630&auto=format&fit=crop" />
+<meta property="og:locale" content="es_AR" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0d0d0d; --panel:#161616; --line:#2a2a2a; --text:#f2efe9; --muted:#a39e94;
+    --red:#c8102e; --gold:#d6b46a; --wa:#25D366;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .display{font-family:"Bebas Neue",Impact,sans-serif;letter-spacing:.02em;line-height:.95}
+
+  .demo{background:var(--gold);color:#1a1405;font-size:13px;font-weight:600;text-align:center;padding:8px 16px}
+
+  header{position:sticky;top:0;z-index:20;background:rgba(13,13,13,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700}
+  .chip{display:grid;place-items:center;width:36px;height:36px;border-radius:8px;background:var(--red);font-family:"Bebas Neue";font-size:20px}
+  .nav-links{display:flex;gap:26px;font-size:14px;color:var(--muted)}
+  .nav-links a:hover{color:var(--text)}
+  .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;font-size:12px;font-weight:600}
+  .lang button{background:none;border:0;color:var(--muted);padding:6px 12px;cursor:pointer;font:inherit}
+  .lang button.on{background:var(--text);color:var(--bg)}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 24px;border-radius:10px;font-weight:600;font-size:15px;transition:transform .15s,opacity .15s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-wa{background:var(--wa);color:#06260f}
+  .btn-ghost{border:1px solid var(--line);color:var(--text)}
+  .btn svg{width:20px;height:20px}
+
+  .hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;overflow:hidden}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.35) brightness(.45)}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,13,13,.2) 0%,rgba(13,13,13,.6) 55%,var(--bg) 100%)}
+  .hero .wrap{position:relative;z-index:1;padding-bottom:64px;padding-top:120px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+  .hero h1{font-size:clamp(56px,11vw,128px);margin:14px 0 18px}
+  .hero h1 span{color:var(--red)}
+  .hero p.lead{max-width:540px;font-size:18px;color:#d8d3ca}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(22,22,22,.7);border-radius:999px;padding:8px 14px;font-size:13px;color:#d8d3ca}
+  .badge b{color:var(--text)}
+  .star{color:var(--gold)}
+
+  section{padding:88px 0}
+  .head{margin-bottom:40px}
+  .head h2{font-size:clamp(40px,6vw,64px);margin-top:8px}
+  .head p{color:var(--muted);max-width:560px;margin-top:10px}
+
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px}
+  .card .n{font-family:"Bebas Neue";font-size:44px;color:var(--red);line-height:1}
+  .card h3{font-size:20px;margin:12px 0 6px}
+  .card p{color:var(--muted);font-size:15px}
+  .card .ask{margin-top:18px;font-size:14px;font-weight:600;color:var(--gold)}
+
+  .english{background:linear-gradient(135deg,#1a0a0d 0%,#0d0d0d 70%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .english .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  .english h2{font-size:clamp(44px,7vw,80px)}
+  .english p{color:#d8d3ca;margin:14px 0 26px;max-width:480px}
+  .quote-box{border-left:3px solid var(--gold);padding:6px 0 6px 20px;color:var(--muted);font-size:15px}
+  .quote-box strong{display:block;color:var(--text);font-size:17px;margin-bottom:6px}
+
+  .branches{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .branch{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:16px}
+  .branch .tag{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+  .branch h3{font-family:"Bebas Neue";font-size:40px;line-height:1}
+  .branch .addr{color:#d8d3ca}
+  .hours{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:14px;color:var(--muted)}
+  .hours span:nth-child(odd){color:var(--text)}
+  .branch .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+  .branch .btn{padding:12px 18px;font-size:14px}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+  .step{border-top:2px solid var(--red);padding-top:18px}
+  .step::before{counter-increment:s;content:"0" counter(s);font-family:"Bebas Neue";font-size:28px;color:var(--red)}
+  .step h3{font-size:18px;margin:6px 0 4px}
+  .step p{color:var(--muted);font-size:15px}
+
+  footer{border-top:1px solid var(--line);padding:40px 0 110px;color:var(--muted);font-size:14px}
+  footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+  footer a:hover{color:var(--text)}
+  .note{margin-top:22px;font-size:12px;color:#6f6a62;max-width:720px}
+
+  .float{position:fixed;right:18px;bottom:18px;z-index:30;display:flex;align-items:center;gap:10px;background:var(--wa);color:#06260f;font-weight:700;padding:14px 18px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  .float svg{width:22px;height:22px}
+
+  @media (max-width:860px){
+    .nav-links{display:none}
+    .services,.steps,.branches,.english .grid{grid-template-columns:1fr}
+    section{padding:64px 0}
+    .float span{display:none}
+    .float{padding:15px}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo" data-es="Propuesta de diseño preparada para Black Jack's Barbería · No es el sitio oficial" data-en="Design proposal prepared for Black Jack's Barbería · Not the official website"></div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#inicio" class="logo"><span class="chip">BJ</span><span>Black Jack's Barbería</span></a>
+    <nav class="nav-links">
+      <a href="#servicios" data-es="Servicios" data-en="Services"></a>
+      <a href="#english" data-es="Atención en inglés" data-en="We speak English"></a>
+      <a href="#sucursales" data-es="Sucursales" data-en="Locations"></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="es" class="on">ES</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=2000&auto=format&fit=crop" alt="" />
+    <div class="wrap">
+      <span class="eyebrow" data-es="Barbería · Mendoza" data-en="Barbershop · Mendoza"></span>
+      <h1 class="display">Black <span>Jack's</span><br>Barbería</h1>
+      <p class="lead" data-es="Corte, barba y color con atención personalizada, en el centro de Mendoza y en Godoy Cruz. Reservá tu turno en un minuto por WhatsApp." data-en="Haircuts, beard and color with personal attention, in downtown Mendoza and Godoy Cruz. Book your appointment by WhatsApp in a minute."></p>
+      <div class="cta-row">
+        <a class="btn btn-wa js-wa" data-branch="Ciudad" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.2.5.1.6 0l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2Z"/></svg>
+          <span data-es="Reservar turno por WhatsApp" data-en="Book on WhatsApp"></span>
+        </a>
+        <a class="btn btn-ghost" href="#sucursales" data-es="Ver sucursales y horarios" data-en="Locations & hours"></a>
+      </div>
+      <div class="badges">
+        <span class="badge"><span class="star">★</span><b>4,9</b> <span data-es="en Google · 394 reseñas" data-en="on Google · 394 reviews"></span></span>
+        <span class="badge">🇬🇧 <b>We speak English</b></span>
+        <span class="badge" data-es="Tarjeta, débito y pago con el celular" data-en="Cards and contactless payments"></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicios">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow" data-es="Servicios" data-en="Services"></span>
+        <h2 class="display" data-es="Lo que hacemos" data-en="What we do"></h2>
+        <p data-es="Contanos qué querés y te asesoramos. Los precios se confirman por WhatsApp al pedir el turno." data-en="Tell us what you want and we'll advise you. Prices are confirmed on WhatsApp when you book."></p>
+      </div>
+      <div class="services">
+        <article class="card">
+          <div class="n">01</div>
+          <h3 data-es="Corte de cabello" data-en="Haircut"></h3>
+          <p data-es="Degradé, tijera o clásico. Te escuchamos y lo dejamos como lo pediste." data-en="Fade, scissor or classic. We listen and cut it the way you asked."></p>
+          <a class="ask js-wa" data-branch="Ciudad" data-service="un corte de cabello" data-service-en="a haircut" href="#" target="_blank" rel="noopener" data-es="Pedir turno →" data-en="Book →"></a>
+        </article>
+        <article class="card">
+          <div class="n">02</div>
+          <h3 data-es="Barba" data-en="Beard"></h3>
+          <p data-es="Perfilado y arreglo de barba con terminación prolija." data-en="Beard shaping and trim with a clean finish."></p>
+          <a class="ask js-wa" data-branch="Ciudad" data-service="arreglo de barba" data-service-en="a beard trim" href="#" target="_blank" rel="noopener" data-es="Pedir turno →" data-en="Book →"></a>
+        </article>
+        <article class="card">
+          <div class="n">03</div>
+          <h3 data-es="Color" data-en="Color"></h3>
+          <p data-es="Coloración para darle un cambio a tu pelo." data-en="Hair coloring for a fresh change."></p>
+          <a class="ask js-wa" data-branch="Ciudad" data-service="coloración" data-service-en="hair coloring" href="#" target="_blank" rel="noopener" data-es="Consultar →" data-en="Ask →"></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="english" class="english">
+    <div class="wrap grid">
+      <div>
+        <span class="eyebrow">Travelling through Mendoza?</span>
+        <h2 class="display">We speak<br>English</h2>
+        <p data-es="Muchos de nuestros clientes son viajeros. Nuestro equipo habla inglés, así que podés explicar exactamente el corte que querés, sin traductor." data-en="Many of our clients are travellers. Our team speaks English, so you can explain exactly the cut you want — no translator needed."></p>
+        <a class="btn btn-wa js-wa" data-branch="Ciudad" data-force-en="1" href="#" target="_blank" rel="noopener">Message us in English</a>
+      </div>
+      <div class="quote-box">
+        <strong data-es="Lo que dicen en Google" data-en="What people say on Google"></strong>
+        <span data-es="Puntuación de 4,9 sobre 5 con 394 reseñas en Google Maps, muchas de visitantes de otros países. Leé las reseñas completas en el perfil de Google de la barbería." data-en="Rated 4.9 out of 5 from 394 reviews on Google Maps, many from international visitors. Read the full reviews on the barbershop's Google profile."></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="sucursales">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow" data-es="Sucursales" data-en="Locations"></span>
+        <h2 class="display" data-es="Dos locales, mismo estilo" data-en="Two shops, one style"></h2>
+      </div>
+      <div class="branches">
+        <article class="branch">
+          <span class="tag" data-es="Ciudad de Mendoza" data-en="Downtown Mendoza"></span>
+          <h3>Mitre 682</h3>
+          <p class="addr" data-es="Av. Bartolomé Mitre 682, casi esquina Colón" data-en="Av. Bartolomé Mitre 682, near Colón"></p>
+          <div class="hours">
+            <span data-es="Lunes a viernes" data-en="Mon – Fri"></span><span>10:00 – 19:00</span>
+            <span data-es="Sábados" data-en="Saturday"></span><span>10:00 – 14:00</span>
+            <span data-es="Domingos" data-en="Sunday"></span><span data-es="Cerrado" data-en="Closed"></span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-wa js-wa" data-branch="Ciudad" href="#" target="_blank" rel="noopener" data-es="Turno en Ciudad" data-en="Book downtown"></a>
+            <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Barber%C3%ADa%20BlackJacks%20Av.%20Bartolom%C3%A9%20Mitre%20682%20Mendoza" target="_blank" rel="noopener" data-es="Cómo llegar" data-en="Directions"></a>
+          </div>
+        </article>
+        <article class="branch">
+          <span class="tag">Godoy Cruz</span>
+          <h3>Beltrán 65</h3>
+          <p class="addr">Beltrán 65, Godoy Cruz</p>
+          <div class="hours">
+            <span data-es="Lunes a viernes" data-en="Mon – Fri"></span><span>10:00 – 20:00</span>
+            <span data-es="Sábados" data-en="Saturday"></span><span>11:00 – 19:00</span>
+            <span data-es="Domingos" data-en="Sunday"></span><span data-es="Cerrado" data-en="Closed"></span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-wa js-wa" data-branch="Godoy Cruz" href="#" target="_blank" rel="noopener" data-es="Turno en Godoy Cruz" data-en="Book in Godoy Cruz"></a>
+            <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Beltr%C3%A1n%2065%2C%20Godoy%20Cruz%2C%20Mendoza" target="_blank" rel="noopener" data-es="Cómo llegar" data-en="Directions"></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow" data-es="Cómo reservar" data-en="How to book"></span>
+        <h2 class="display" data-es="Tu turno en 3 pasos" data-en="Book in 3 steps"></h2>
+      </div>
+      <div class="steps">
+        <div class="step"><h3 data-es="Tocá «Reservar»" data-en="Tap «Book»"></h3><p data-es="Se abre WhatsApp con el mensaje ya escrito y la sucursal elegida." data-en="WhatsApp opens with the message already written and your location selected."></p></div>
+        <div class="step"><h3 data-es="Elegí día y hora" data-en="Pick a day and time"></h3><p data-es="Te respondemos con los horarios disponibles." data-en="We reply with the available times."></p></div>
+        <div class="step"><h3 data-es="Vení y relajate" data-en="Come and relax"></h3><p data-es="Buena música, buena onda y un corte a tu medida." data-en="Good music, good vibes and a cut made for you."></p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span>Black Jack's Barbería · Mendoza</span>
+      <span>
+        <a href="https://www.instagram.com/barberia__blackjacks/" target="_blank" rel="noopener">Instagram</a> ·
+        <a href="https://www.facebook.com/Black-Jacks-Barberia-108305621106176/" target="_blank" rel="noopener">Facebook</a> ·
+        <a href="tel:+542613677801">0261 367-7801</a>
+      </span>
+    </div>
+    <p class="note" data-es="Propuesta de diseño no oficial. Datos tomados del perfil público de Google e Instagram de la barbería; la foto principal es de stock y se reemplaza por fotos reales del local." data-en="Unofficial design proposal. Details taken from the barbershop's public Google and Instagram profiles; the main photo is stock and would be replaced with real photos of the shop."></p>
+  </div>
+</footer>
+
+<a class="float js-wa" data-branch="Ciudad" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.2.5.1.6 0l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2Z"/></svg>
+  <span data-es="Reservar turno" data-en="Book now"></span>
+</a>
+
+<script>
+  // Número de WhatsApp de la barbería (formato internacional, sin signos)
+  var WA_NUMBER = "5492613677801";
+
+  function waLink(el, lang){
+    var en = lang === "en" || el.dataset.forceEn === "1";
+    var branch = el.dataset.branch || "Ciudad";
+    var service = en ? el.dataset.serviceEn : el.dataset.service;
+    var text;
+    if (en) {
+      text = "Hi Black Jack's! I'd like to book " + (service || "an appointment") +
+             " at the " + (branch === "Ciudad" ? "downtown (Mitre 682)" : "Godoy Cruz (Beltrán 65)") + " shop.";
+    } else {
+      text = "¡Hola Black Jack's! Quiero sacar un turno para " + (service || "corte") +
+             " en la sucursal " + (branch === "Ciudad" ? "Ciudad (Mitre 682)" : "Godoy Cruz (Beltrán 65)") + ".";
+    }
+    return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text);
+  }
+
+  function setLang(lang){
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-es]").forEach(function(el){
+      el.textContent = lang === "en" ? el.dataset.en : el.dataset.es;
+    });
+    document.querySelectorAll(".js-wa").forEach(function(el){ el.href = waLink(el, lang); });
+    document.querySelectorAll(".lang button").forEach(function(b){ b.classList.toggle("on", b.dataset.lang === lang); });
+  }
+
+  document.querySelectorAll(".lang button").forEach(function(b){
+    b.addEventListener("click", function(){ setLang(b.dataset.lang); });
+  });
+
+  var start = (navigator.language || "es").toLowerCase().indexOf("en") === 0 ? "en" : "es";
+  setLang(start);
+</script>
+</body>
+</html>
